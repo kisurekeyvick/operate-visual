@@ -1,0 +1,53 @@
+.data-collection {
+    min-height: 100vh;
+    background-color: #f5f5f5;
+
+    &__top {
+        text-align: center;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .title-name {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .title-btnList {
+            margin-left: 12px;
+        }
+    }
+
+    .collection-List {
+        display: inline-block;
+        height: calc(100vh - 140px);
+        overflow-y: auto;
+
+        &__item {
+            margin: 6px;
+            width: 350px;
+            display: inline-block;
+
+            &-title {
+                text-align: center;
+                margin-bottom: 6px;
+            }
+
+            .indicator-item {
+                display: grid;
+                grid-template-columns: 80px 1fr 60px;
+                grid-gap: 6px;
+            }
+        }
+    }
+
+    .ant-card-body {
+        padding: 6px 0 0;
+    }
+
+    .ant-table-cell {
+        padding: 6px 8px !important;
+    }
+}
