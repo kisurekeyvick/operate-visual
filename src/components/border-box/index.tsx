@@ -1,20 +1,20 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, forwardRef } from 'react';
+import useAutoResize from '@/service/hook/autoResize'
 import './index.scss';
 
 type Props = { 
-    width: number
-    height: number
     backgroundColor?: string
     [key: string]: any
 }
 
 const defaultColor = ['#2e6099', '#7ce7fd']
 
-const BorderBox: React.FC<Props> = (props) => {
-    const { width, height, backgroundColor = 'transparent' } = props;
+const BorderBox: React.FC<Props> = forwardRef((props, ref) => {
+    const { width, height, domRef } = useAutoResize(ref)
+    const { backgroundColor = 'transparent' } = props;
 
     return (
-        <div className='border-container'>
+        <div className='border-container' ref={domRef}>
             <svg className='dv-border-svg-container' width={width} height={height}>
                 {
                     width && height &&
@@ -81,6 +81,6 @@ const BorderBox: React.FC<Props> = (props) => {
             </div>
         </div>
     )
-}
+})
 
 export default BorderBox

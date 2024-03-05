@@ -1,6 +1,6 @@
 export enum storageEnum {
     /** token */
-    TOKEN = 'TOKEN',
+    TOKEN = 'OPERATE_VISUAL_TOKEN',
     /** refreshToken */
     REFRESHTOKEN = 'REFRESHTOKEN',
     /** token是否有效 */

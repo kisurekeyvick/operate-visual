@@ -1,0 +1,58 @@
+import React, { FC, useState, useMemo, useEffect } from 'react';
+import BorderBox from '@/components/border-box';
+import * as echarts from 'echarts';
+import { dataVActionEnum } from '@/service/enum/dataVEnum';
+import './index.scss';
+
+interface IProps {
+    source: {
+      [key: string]: any
+    }
+    payload: {
+        action: dataVActionEnum | ''
+        [key: string]: any
+    }
+    [key: string]: any
+}
+
+const LeftTop: FC<IProps> = (props) => {
+    const { source, payload } = props;
+    const [chartInfo, setChartInfo] = useState<{
+        graph: HTMLElement | null,
+        chartInstance: echarts.ECharts |null
+      }>({
+        graph: null,
+        chartInstance: null
+    });
+
+    const initChart = () => {
+        const graph = document.getElementById('LeftTopGraph')!;
+        const chartInstance = echarts.init(graph as any);
+        setChartInfo({
+          graph,
+          chartInstance
+        });
+    }
+
+    useEffect(() => {
+        initChart();
+    }, [])
+
+    useEffect(() => {
+        if (payload.action === dataVActionEnum.RESIZECHANGE) {
+            /** 界面尺寸发生变化 */
+            chartInfo.chartInstance?.resize();
+        }
+    }, [payload.action])
+
+    return (
+        <BorderBox>
+            <div className='LeftTop'>
+                <div id="LeftTopGraph" style={{width:'100%', height: '100%'}} />
+            </div>
+        </BorderBox>
+        
+    )
+}
+
+export default LeftTop

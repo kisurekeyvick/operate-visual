@@ -1,0 +1,69 @@
+import { storageEnum } from '@/service/enum/storageEnum';
+import { Storage } from '@/utils/storage';
+import { appStore } from '@/store/appStore';
+import { observer } from 'mobx-react-lite';
+import LeftBottom from '@/pages/dataV/chart/left-bottom';
+import LeftTop from '@/pages/dataV/chart/left-top';
+import LeftCenter from '@/pages/dataV/chart/left-center';
+import RightBottom from '@/pages/dataV/chart/right-bottom';
+import RightTop from '@/pages/dataV/chart/right-top';
+import RightCenter from '@/pages/dataV/chart/right-center';
+import { dataVActionEnum } from '@/service/enum/dataVEnum';
+import { cloneDeep, debounce } from 'lodash';
+import './index.scss';
+import { useEffect, useState } from 'react';
+
+type Props = {}
+
+const DataVLayout: React.FC<Props> = (props) => {
+    const [payload, setPayload] = useState<{
+        action: dataVActionEnum | ''
+    }>({
+        action: ''
+    })
+
+    /**
+     * @function
+     * @desc 界面发生变化触发dataV尺寸更新
+     */
+    const debounceDataVResize  = debounce(() => {
+        setPayload({
+            ...payload,
+            action: dataVActionEnum.RESIZECHANGE
+        });
+    }, 200);
+
+    useEffect(() => {
+        window.addEventListener('resize', debounceDataVResize);
+
+        return () =>  {
+            window.removeEventListener('resize', debounceDataVResize);
+        }
+    }, [])
+
+    return (
+        <div className='dataV-layout'>
+            <div className='dataV-layout_top'>
+                
+            </div>
+
+            <div className='dataV-layout_left'>
+                <LeftTop source={{}} payload={payload} />
+                <LeftCenter source={{}} payload={payload} />
+                <LeftBottom source={{}} payload={payload} />
+            </div>
+
+            <div className='dataV-layout_center'>
+
+            </div>
+
+            <div className='dataV-layout_right'>
+                <RightTop source={{}} payload={payload} />
+                <RightCenter source={{}} payload={payload} />
+                <RightBottom source={{}} payload={payload} />
+            </div>
+        </div>
+    )
+}
+
+export default observer(DataVLayout)

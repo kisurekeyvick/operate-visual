@@ -63,6 +63,21 @@ const LoginForm: FC = () => {
   }, []);
 
   /**
+  * @function
+  * @desc 密码加密
+  * @param {*} password 
+  */
+  const convertPasswordToAscii = (password: string) => {
+    let asciiPasswordArr = []
+    for (let i = 0; i < password.length; i++) {
+        let charCode = password.charCodeAt(i)
+        charCode = i % 2 == 1 ? charCode - i : charCode + i;
+        asciiPasswordArr.push(charCode)
+    }
+    return asciiPasswordArr.join(',')
+  }
+
+  /**
    * @function
    * @desc 加载用户信息
    */
@@ -90,7 +105,7 @@ const LoginForm: FC = () => {
 
     api.postLogin({
         username: loginFormData.username,
-        password: loginFormData.password,
+        password:convertPasswordToAscii(loginFormData.password),
         code: loginFormData.verifyCode,
         uuid: verifyCodeInfo.codeUUID,
       })
@@ -101,7 +116,7 @@ const LoginForm: FC = () => {
           const userInfo = await loadUserInfo();
           Storage.set(storageEnum.USERINFO, userInfo);
           // appStore.setPageStatus('smartcrew-service__monitoringPage');
-          navigate({ pathname: '/fas' }, { replace: true });
+          navigate({ pathname: '/dataV' }, { replace: true });
         }
       });
   };

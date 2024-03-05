@@ -1,21 +1,21 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, forwardRef } from 'react';
 import { fade } from '@jiaminghi/color'
+import useAutoResize from '@/service/hook/autoResize' 
 import './index.scss';
 
 type Props = { 
-    width: number
-    height: number
     backgroundColor?: string
     [key: string]: any
 }
 
 const defaultColor = ['#1a98fc', '#2cf7fe']
 
-const DecorationBorderBox: React.FC<Props> = (props) => {
-    const { width, height, backgroundColor = 'transparent' } = props;
+const DecorationBorderBox: React.FC<Props> = forwardRef((props, ref) => {
+    const { width, height, domRef } = useAutoResize(ref)
+    const { backgroundColor = 'transparent' } = props;
 
     return (
-        <div className='decorationBorder-container'>
+        <div className='decorationBorder-container' ref={domRef}>
             <svg className='dv-border-svg-container' width={width} height={height}>
                 <polygon
                     fill={fade(defaultColor[1], 10)}
@@ -68,6 +68,6 @@ const DecorationBorderBox: React.FC<Props> = (props) => {
             </div>
         </div>
     )
-}
+})
 
 export default DecorationBorderBox

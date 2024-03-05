@@ -2,24 +2,8 @@ import { defineConfig } from "umi";
 
 export default defineConfig({
   routes: [
-    { path: "/", redirect: "/fas/fasChart" },
-    { path: "/fas", redirect: "/fas/fasChart" },
-    {
-      path: "/fas", 
-      component: "@/pages/admin/index",
-      routes: [
-        { 
-            path: '/fas/fireLinkage',
-            label: 'DataV',
-            component: '@/pages/admin/fireLinkage',
-        },
-        {
-          path: '/fas/fasChart',
-          label: 'FasChart',
-          component: '@/pages/admin/fasChart',
-        },
-      ]
-    },
+    { path: "/", component: "@/pages/login" },
+    { path: "/dataV", component: "@/pages/dataV" },
     { path: "/*", component: "404" },
   ],
   history: {
@@ -31,7 +15,7 @@ export default defineConfig({
     // { rel: 'stylesheet', href: 'https://fastly.jsdelivr.net/npm/qweather-icons@1.1.1/font/qweather-icons.css' }
   ],
   favicons: ['/favicon.ico'],
-  title: 'fas系统',
+  title: 'DataV系统',
   publicPath: '/',
   proxy: {
     '/geoapi': {
@@ -45,10 +29,10 @@ export default defineConfig({
       'pathRewrite': { '^/devapi' : '' },
     },
     // http://dev.unint32.com/prod-api/flexmonitor/panel/listAllPanelsPage
-    '/fas-api': {
-      'target': 'http://dev.unint32.com:8079',
+    '/prod-api': {
+      'target': 'https://sc2.microspicy.com:8077/prod-api',
       'changeOrigin': true,
-      'pathRewrite': { '^/fas-api' : '/fas-api' },
+      'pathRewrite': { '^/prod-api' : '' },
     },
   }
 });
