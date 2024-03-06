@@ -17,6 +17,8 @@ import RightTop from '@/pages/dataV/chart/right-top';
 import RightCenter from '@/pages/dataV/chart/right-center';
 /** chart组件 */
 
+import TopMenu from '@/pages/dataV/topMenu';
+
 type Props = {}
 
 const DataVLayout: React.FC<Props> = (props) => {
@@ -106,7 +108,7 @@ const DataVLayout: React.FC<Props> = (props) => {
     return (
         <div className='dataV-layout'>
             <div className='dataV-layout_top'>
-                
+                <TopMenu />
             </div>
 
             <div className='dataV-layout_left'>

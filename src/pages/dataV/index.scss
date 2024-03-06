@@ -9,13 +9,15 @@
     overflow: hidden;
     display: grid;
     grid-template-columns: vw(450) 1fr vw(450);
-    grid-template-rows: vh(110) 1fr;
+    grid-template-rows: vh(90) 1fr;
     grid-template-areas: "chartTop chartTop chartTop"
                          "chartLeft chartCenter chartRight";
     grid-gap: vw(3);
 
     &_top {
         grid-area: chartTop;
+        background: linear-gradient(rgba(11, 47, 84, .6) 60%, rgba(11, 47, 84, .3) 90%);
+        background-size: 100% 100%;
     }
 
     &_left {

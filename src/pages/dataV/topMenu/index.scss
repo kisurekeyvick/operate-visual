@@ -1,0 +1,44 @@
+@import '@/assets/style/theme.scss';
+@import '@/assets/style/common.scss';
+@import '@/assets/style/math.scss';
+
+
+.TopMenu {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 0 vw(12);
+
+    &-logo {
+        align-items: center;
+        height: 100%;
+        display: inline-flex;
+        margin-right: vw(12);
+
+        img {
+            width: vw(45);
+        }
+    }
+
+    &-title {
+        font-family: YouShe;
+
+        &_cn {
+            font-size: vh(36);
+
+            .titleCn-main {
+                color: #ffbc42;
+            }
+
+            .titleCn-subMain {
+                color: #fff;
+            }
+        }
+
+        &_en {
+            font-size: vh(18);
+            color: #999;
+        }
+    }
+}
