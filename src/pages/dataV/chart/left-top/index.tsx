@@ -2,6 +2,7 @@ import React, { FC, useState, useMemo, useEffect } from 'react';
 import BorderBox from '@/components/border-box';
 import * as echarts from 'echarts';
 import { dataVActionEnum } from '@/service/enum/dataVEnum';
+import { buildChartData } from './config';
 import './index.scss';
 
 interface IProps {
@@ -25,6 +26,10 @@ const LeftTop: FC<IProps> = (props) => {
         chartInstance: null
     });
 
+    /**
+     * @function
+     * @desc 初始化图标数据
+     */
     const initChart = () => {
         const graph = document.getElementById('LeftTopGraph')!;
         const chartInstance = echarts.init(graph as any);
@@ -35,15 +40,22 @@ const LeftTop: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
-        initChart();
-    }, [])
+        if (chartInfo.chartInstance && source) {
+            const { chartInstance } = chartInfo;
+            const chartData = buildChartData(source);
+            /** 设置chart图表数据 */
+            chartInstance.setOption(chartData);
+        } else {
+            initChart();
+        }
+    }, [source, chartInfo])
 
     useEffect(() => {
         if (payload.action === dataVActionEnum.RESIZECHANGE) {
             /** 界面尺寸发生变化 */
             chartInfo.chartInstance?.resize();
         }
-    }, [payload.action])
+    }, [payload])
 
     return (
         <BorderBox>
