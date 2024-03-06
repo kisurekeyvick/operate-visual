@@ -9,9 +9,9 @@ import { mockApi } from './config';
 import './index.scss';
 
 /** chart组件 */
-import LeftBottom from '@/pages/dataV/chart/left-bottom';
 import LeftTop from '@/pages/dataV/chart/left-top';
 import LeftCenter from '@/pages/dataV/chart/left-center';
+import LeftBottom from '@/pages/dataV/chart/left-bottom';
 import RightBottom from '@/pages/dataV/chart/right-bottom';
 import RightTop from '@/pages/dataV/chart/right-top';
 import RightCenter from '@/pages/dataV/chart/right-center';
@@ -24,9 +24,11 @@ const DataVLayout: React.FC<Props> = (props) => {
     const [chartSource, setChartSource] = useState<{
         leftTopData: any
         leftCenterData: any
+        leftBottomData: any
     }>({
         leftTopData: null,
-        leftCenterData: null
+        leftCenterData: null,
+        leftBottomData: null
     });
     /** 操作数据 */
     const [payload, setPayload] = useState<{
@@ -58,11 +60,14 @@ const DataVLayout: React.FC<Props> = (props) => {
     const loadData = () => {
         Promise.all([
             mockApi.laodLeftTopData(),
-            mockApi.laodLeftCenterData()
+            mockApi.laodLeftCenterData(),
+            mockApi.laodLeftBottomData()
         ]).then(res => {
-            const [leftTopData, leftCenterData] = res;
+            const [leftTopData, leftCenterData, leftBottomData] = res;
             chartSource.leftTopData = leftTopData;
             chartSource.leftCenterData = leftCenterData;
+            chartSource.leftBottomData = leftBottomData;
+
             setChartSource(cloneDeep(chartSource));
         });
     }
@@ -82,6 +87,7 @@ const DataVLayout: React.FC<Props> = (props) => {
         }
     }, [])
 
+    console.log('chartSource', chartSource)
     return (
         <div className='dataV-layout'>
             <div className='dataV-layout_top'>
@@ -91,7 +97,7 @@ const DataVLayout: React.FC<Props> = (props) => {
             <div className='dataV-layout_left'>
                 <LeftTop source={chartSource.leftTopData} payload={payload} />
                 <LeftCenter source={chartSource.leftCenterData} payload={payload} />
-                <LeftBottom source={{}} payload={payload} />
+                <LeftBottom source={chartSource.leftBottomData} payload={payload} />
             </div>
 
             <div className='dataV-layout_center'>

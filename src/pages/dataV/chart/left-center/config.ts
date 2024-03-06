@@ -10,6 +10,12 @@ export const buildChartData = (source: any): any => {
         xAxis: {
             type: 'category',
             boundaryGap: false,
+            axisLine: {
+                show: true,
+                lineStyle: {
+                    color: 'transparent'
+                }
+            },
             axisLabel: {
                 textStyle: {
                     color: '#fff',
