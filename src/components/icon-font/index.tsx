@@ -3,11 +3,12 @@ import { omit } from 'lodash';
 import { useMemo } from 'react';
 
 /** 本地化iconfont的url */
-const scriptUrls = `/src/assets/iconfont.js`;
-
+const scriptUrls = new URL('../../../public/iconfont.js', import.meta.url).href; //`/src/assets/iconfont.js`;
+console.log('scriptUrls', scriptUrls)
 const LocalIconFont = createFromIconfontCN({
   scriptUrl: scriptUrls,
 });
+
 
 export type IconFontProps = {
   type: string;
