@@ -15,7 +15,14 @@ export const buildChartData = (source: any): any => {
     const randomVal = {
         legend: {
             data: ['男党员', '女党员'],
-            
+            top: '1%',
+            right: '3%',
+            textStyle: {
+                color: '#fff',
+                fontSize: 9
+            },
+            itemHeight: 9,
+            itemWidth: 15
         },
         grid: {
             left: '0%',
