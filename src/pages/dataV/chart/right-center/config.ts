@@ -14,7 +14,7 @@ export const buildChartData = (source: any): any => {
         // },
         grid: {
             left: '2%',
-            top: '8%',
+            top: '3%',
             right: '2%',
             width: '100%',
             height: '95%',
@@ -22,29 +22,27 @@ export const buildChartData = (source: any): any => {
         },
         xAxis: {
             type: 'value',
-            boundaryGap: [0, 0.01],
-            axisLine: {
-                show: false,
-                lineStyle: {
-                    color: 'transparent',
-                    width: 0,
-                }
-            },
             splitLine:{
                 show:false
-            }
+            },
+            axisLine:{     //x轴坐标轴
+                "show":false
+            },
+            axisLabel:{
+                show: false
+            },
+            axisTick: {		//x轴刻度线
+                show:false
+            },
         },
         yAxis: {
             type: 'category',
             data: yAxisData,
-            splitLine:{
+            axisLine:{
                 show:false
             },
             axisTick: {
-                show: false,
-                lineStyle: {
-                    width: 0
-                },
+                show:false,
                 alignWithLabel: true,
             },
             axisLabel: {//y轴文字的配置
@@ -69,7 +67,7 @@ export const buildChartData = (source: any): any => {
                                 color: 'rgb(1,29,33)'
                             }, //柱图渐变色
                             {
-                                offset: 0.2, //指100%处的颜色
+                                offset: 0.4, //指100%处的颜色
                                 color: 'rgb(52,229,167, 0.5)'
                             },
                             {
@@ -100,5 +98,6 @@ export const buildChartData = (source: any): any => {
         ]
     }
 
+    console.log('randomVal', JSON.stringify(randomVal))
     return randomVal
 }
