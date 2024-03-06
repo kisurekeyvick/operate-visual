@@ -23,8 +23,10 @@ const DataVLayout: React.FC<Props> = (props) => {
     /** 图标数据 */
     const [chartSource, setChartSource] = useState<{
         leftTopData: any
+        leftCenterData: any
     }>({
-        leftTopData: null
+        leftTopData: null,
+        leftCenterData: null
     });
     /** 操作数据 */
     const [payload, setPayload] = useState<{
@@ -55,10 +57,12 @@ const DataVLayout: React.FC<Props> = (props) => {
 
     const loadData = () => {
         Promise.all([
-            mockApi.laodLeftTopData()
+            mockApi.laodLeftTopData(),
+            mockApi.laodLeftCenterData()
         ]).then(res => {
-            const [leftTopData] = res;
+            const [leftTopData, leftCenterData] = res;
             chartSource.leftTopData = leftTopData;
+            chartSource.leftCenterData = leftCenterData;
             setChartSource(cloneDeep(chartSource));
         });
     }
@@ -86,7 +90,7 @@ const DataVLayout: React.FC<Props> = (props) => {
 
             <div className='dataV-layout_left'>
                 <LeftTop source={chartSource.leftTopData} payload={payload} />
-                <LeftCenter source={{}} payload={payload} />
+                <LeftCenter source={chartSource.leftCenterData} payload={payload} />
                 <LeftBottom source={{}} payload={payload} />
             </div>
 

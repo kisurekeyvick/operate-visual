@@ -1,5 +1,5 @@
 import React, { FC, useState, useMemo, useEffect } from 'react';
-import BorderBox from '@/components/border-box';
+import BorderBoxSeven from '@/components/border-box7';
 import * as echarts from 'echarts';
 import { dataVActionEnum } from '@/service/enum/dataVEnum';
 import { buildChartData } from './config';
@@ -58,12 +58,16 @@ const LeftTop: FC<IProps> = (props) => {
     }, [payload])
 
     return (
-        <BorderBox>
-            <div className='LeftTop'>
+        <div className='LeftTop'>
+            <div className='LeftTop-title'>
+                <BorderBoxSeven>
+                    <p className='LeftTop-title_content'>学历统计</p>
+                </BorderBoxSeven>
+            </div>
+            <div className='LeftTop-chart'>
                 <div id="LeftTopGraph" style={{width:'100%', height: '100%'}} />
             </div>
-        </BorderBox>
-        
+        </div>
     )
 }
 
