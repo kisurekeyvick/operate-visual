@@ -1,4 +1,7 @@
+import * as echarts from 'echarts';
+
 const colorList = [
+    "41,217,205", "25,160,222", "253,75,80", "53,209,251",
     "145,204,117", "249,199,95", "236,101,104", "155,95,182", "118,192,221", "63,162,115", "250,131,87", "153,96,178", 
     "233,124,203", "84,112,198",
     "241,203,30", "230,118,27", "231,54,59", "0,188,212", "255,20,147", "243,156,18", "211,84,0", "192,57,43", 
@@ -11,7 +14,7 @@ const colorList = [
     "250,218,141", "3,38,58", 
 ]
 
-export const buildChartData = (source: any) => {
+export const buildChartData = (source: any): any => {
     const total = (source || []).reduce((pre: number, cur: any) => {
         pre += cur.value
         return pre;
@@ -21,15 +24,40 @@ export const buildChartData = (source: any) => {
         toolbox: {
             show: false,
         },
+        // tooltip: {
+        //     trigger: 'item',
+        //     formatter: '{a}<br/>{b}:{c}人'
+        // },
         series: [
             {
-                name: 'Nightingale Chart',
+                name: 'LeftTopChart',
                 type: 'pie',
-                radius: [80, 110],
+                radius: ['55%', '85%'],
                 center: ['50%', '50%'],
-                roseType: 'area',
+                roseType: 'radius',
                 itemStyle: {
-                    borderRadius: 0
+                    borderRadius: 0,
+                    color: (params: any) => {
+                        const index = params.dataIndex;
+                        // return `rgba(${colorList[index]}, 0.5)`;
+                        
+                        return new echarts.graphic.LinearGradient(0, 0, 1, 1,
+                            [
+                                {
+                                    offset: 0,
+                                    color: `rgba(${colorList[index]}, 1)`
+                                },
+                                {
+                                    offset: 0.5,
+                                    color: `rgba(${colorList[index]}, 1)`
+                                },
+                                {
+                                    offset: 1,
+                                    color: `rgba(${colorList[index]}, 1)`
+                                }
+                            ]
+                        );
+                    },
                 },
                 label: {
                     color: '#fff',
@@ -40,23 +68,13 @@ export const buildChartData = (source: any) => {
                         
                         return `${param.name}:${((param.value / total) * 100).toFixed(2)}%`;
                     },
-                    fontSize: 12,
+                    fontSize: 9,
                 },
                 labelLine: {
                     smooth: 0.2,
                     length: 10,
                     length2: 15
                 },
-                // label: {
-                //     show: false,
-                //     position: 'center'
-                // },
-                // emphasis: {
-                //     label: {
-                //       show: false,
-                //       fontSize: 12,
-                //     }
-                // },
                 data: source
             }
         ]

@@ -9,9 +9,9 @@ import { mockApi } from './config';
 import './index.scss';
 
 /** chart组件 */
-import LeftBottom from '@/pages/dataV/chart/left-bottom';
 import LeftTop from '@/pages/dataV/chart/left-top';
 import LeftCenter from '@/pages/dataV/chart/left-center';
+import LeftBottom from '@/pages/dataV/chart/left-bottom';
 import RightBottom from '@/pages/dataV/chart/right-bottom';
 import RightTop from '@/pages/dataV/chart/right-top';
 import RightCenter from '@/pages/dataV/chart/right-center';
@@ -23,8 +23,18 @@ const DataVLayout: React.FC<Props> = (props) => {
     /** 图标数据 */
     const [chartSource, setChartSource] = useState<{
         leftTopData: any
+        leftCenterData: any
+        leftBottomData: any
+        rightTopData: any
+        rightCenterData: any
+        rightBottomData: any
     }>({
-        leftTopData: null
+        leftTopData: null,
+        leftCenterData: null,
+        leftBottomData: null,
+        rightTopData: null,
+        rightCenterData: null,
+        rightBottomData: null
     });
     /** 操作数据 */
     const [payload, setPayload] = useState<{
@@ -55,10 +65,24 @@ const DataVLayout: React.FC<Props> = (props) => {
 
     const loadData = () => {
         Promise.all([
-            mockApi.laodLeftTopData()
+            mockApi.laodLeftTopData(),
+            mockApi.laodLeftCenterData(),
+            mockApi.laodLeftBottomData(),
+            mockApi.laodRightTopData(),
+            mockApi.laodRightCenterData(),
+            mockApi.laodRightBottomData()
         ]).then(res => {
-            const [leftTopData] = res;
+            const [
+                leftTopData, leftCenterData, leftBottomData,
+                rightTopData, rightCenterData, rightBottomData
+            ] = res;
             chartSource.leftTopData = leftTopData;
+            chartSource.leftCenterData = leftCenterData;
+            chartSource.leftBottomData = leftBottomData;
+            chartSource.rightTopData = rightTopData;
+            chartSource.rightCenterData = rightCenterData;
+            chartSource.rightBottomData = rightBottomData;
+
             setChartSource(cloneDeep(chartSource));
         });
     }
@@ -78,6 +102,7 @@ const DataVLayout: React.FC<Props> = (props) => {
         }
     }, [])
 
+    console.log('chartSource', chartSource)
     return (
         <div className='dataV-layout'>
             <div className='dataV-layout_top'>
@@ -86,8 +111,8 @@ const DataVLayout: React.FC<Props> = (props) => {
 
             <div className='dataV-layout_left'>
                 <LeftTop source={chartSource.leftTopData} payload={payload} />
-                <LeftCenter source={{}} payload={payload} />
-                <LeftBottom source={{}} payload={payload} />
+                <LeftCenter source={chartSource.leftCenterData} payload={payload} />
+                <LeftBottom source={chartSource.leftBottomData} payload={payload} />
             </div>
 
             <div className='dataV-layout_center'>
@@ -95,9 +120,9 @@ const DataVLayout: React.FC<Props> = (props) => {
             </div>
 
             <div className='dataV-layout_right'>
-                <RightTop source={{}} payload={payload} />
-                <RightCenter source={{}} payload={payload} />
-                <RightBottom source={{}} payload={payload} />
+                <RightTop source={chartSource.rightTopData} payload={payload} />
+                <RightCenter source={chartSource.rightCenterData} payload={payload} />
+                <RightBottom source={chartSource.rightBottomData} payload={payload} />
             </div>
         </div>
     )
