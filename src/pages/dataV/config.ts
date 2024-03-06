@@ -39,11 +39,18 @@ const getRightCenterData = () => ([
     { name: '75岁以上', value: 10 },
 ])
 
+const getRightBottomData = () => ([
+    { name: '18-35岁', value: [22, 35] },
+    { name: '35-55岁', value: [46, 41] },
+    { name: '55-75年', value: [19, 12] },
+    { name: '75岁以上', value: [4, 2] },
+])
+
 export const mockApi = {
     laodLeftTopData: (p?: any) => Promise.resolve(getLeftTopData()),
     laodLeftCenterData: (p?: any) => Promise.resolve(getLeftCenterData()),
     laodLeftBottomData: (p?: any) => Promise.resolve(getLeftBottomData()),
     laodRightTopData: (p?: any) => Promise.resolve(getRightTopData()),
     laodRightCenterData: (p?: any) => Promise.resolve(getRightCenterData()),
-    laodRightBottomData: (p?: any) => Promise.resolve(getLeftTopData()),
+    laodRightBottomData: (p?: any) => Promise.resolve(getRightBottomData()),
 }
