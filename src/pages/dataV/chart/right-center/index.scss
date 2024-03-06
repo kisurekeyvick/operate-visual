@@ -1,0 +1,31 @@
+@import '@/assets/style/theme.scss';
+@import '@/assets/style/common.scss';
+@import '@/assets/style/math.scss';
+
+.RightCenter {
+    height: 100%;
+    display: grid;
+    grid-template-rows: vh(40) 1fr;
+
+    &-title {
+        text-align: center;
+
+        &_content {
+            margin-bottom: 0;
+            color: #fff;
+            font-size: vh(20);
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 vw(12);
+        }
+    }
+
+    &-chart {
+        border: 1px solid $chartBorderColor;
+        border-top: none;
+        margin: 0 -2px;
+    }
+}

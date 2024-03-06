@@ -14,7 +14,7 @@ const colorList = [
     "250,218,141", "3,38,58", 
 ]
 
-export const buildChartData = (source: any) => {
+export const buildChartData = (source: any): any => {
     const total = (source || []).reduce((pre: number, cur: any) => {
         pre += cur.value
         return pre;
@@ -24,11 +24,15 @@ export const buildChartData = (source: any) => {
         toolbox: {
             show: false,
         },
+        // tooltip: {
+        //     trigger: 'item',
+        //     formatter: '{a}<br/>{b}:{c}人'
+        // },
         series: [
             {
                 name: 'LeftTopChart',
                 type: 'pie',
-                radius: ['55%', '90%'],
+                radius: ['55%', '85%'],
                 center: ['50%', '50%'],
                 roseType: 'radius',
                 itemStyle: {
@@ -64,7 +68,7 @@ export const buildChartData = (source: any) => {
                         
                         return `${param.name}:${((param.value / total) * 100).toFixed(2)}%`;
                     },
-                    fontSize: 10,
+                    fontSize: 9,
                 },
                 labelLine: {
                     smooth: 0.2,

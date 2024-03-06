@@ -25,10 +25,14 @@ const DataVLayout: React.FC<Props> = (props) => {
         leftTopData: any
         leftCenterData: any
         leftBottomData: any
+        rightTopData: any
+        rightCenterData: any
     }>({
         leftTopData: null,
         leftCenterData: null,
-        leftBottomData: null
+        leftBottomData: null,
+        rightTopData: null,
+        rightCenterData: null
     });
     /** 操作数据 */
     const [payload, setPayload] = useState<{
@@ -61,12 +65,19 @@ const DataVLayout: React.FC<Props> = (props) => {
         Promise.all([
             mockApi.laodLeftTopData(),
             mockApi.laodLeftCenterData(),
-            mockApi.laodLeftBottomData()
+            mockApi.laodLeftBottomData(),
+            mockApi.laodRightTopData(),
+            mockApi.laodRightCenterData()
         ]).then(res => {
-            const [leftTopData, leftCenterData, leftBottomData] = res;
+            const [
+                leftTopData, leftCenterData, leftBottomData,
+                rightTopData, rightCenterData
+            ] = res;
             chartSource.leftTopData = leftTopData;
             chartSource.leftCenterData = leftCenterData;
             chartSource.leftBottomData = leftBottomData;
+            chartSource.rightTopData = rightTopData;
+            chartSource.rightCenterData = rightCenterData;
 
             setChartSource(cloneDeep(chartSource));
         });
@@ -105,8 +116,8 @@ const DataVLayout: React.FC<Props> = (props) => {
             </div>
 
             <div className='dataV-layout_right'>
-                <RightTop source={{}} payload={payload} />
-                <RightCenter source={{}} payload={payload} />
+                <RightTop source={chartSource.rightTopData} payload={payload} />
+                <RightCenter source={chartSource.rightCenterData} payload={payload} />
                 <RightBottom source={{}} payload={payload} />
             </div>
         </div>
