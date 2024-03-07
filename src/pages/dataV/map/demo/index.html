@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />  
+    <title>Document</title>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=1.0&&type=webgl&ak=E3OBr5OxScMJviE8AOVkRVg5tpNzkMrk"></script>
+    <style type="text/css">  
+        html{height:100%}    
+        body{height:100%;margin:0px;padding:0px}    
+        #container{height:100%}    
+    </style> 
+</head>
+<body>
+    <div id="container"></div> 
+</body>
+</html>
+<script>
+    window.onload = function() {
+        // GL版命名空间为BMapGL
+        // 按住鼠标右键，修改倾斜角和角度
+        // var map = new BMapGL.Map("allmap");    // 创建Map实例
+        // map.centerAndZoom(new BMapGL.Point(116.280190, 40.049191), 19);  // 初始化地图,设置中心点坐标和地图级别
+        // map.enableScrollWheelZoom(true);     //开启鼠标滚轮缩放
+        // map.setHeading(64.5);
+        // map.setTilt(73);
+        var map = new BMapGL.Map("container");
+        
+        // var point = new BMapGL.Point(116.404, 39.915);
+        // map.centerAndZoom(point, 15); 
+
+        map.centerAndZoom(new BMapGL.Point(116.280190, 40.049191), 19);  // 初始化地图,设置中心点坐标和地图级别
+        map.enableScrollWheelZoom(true);     //开启鼠标滚轮缩放
+        map.setHeading(64.5);
+        map.setTilt(73);
+
+        console.log('map~~~', map)
+
+        // map.setMapStyleV2({     
+        //     styleId: '714bf388e0d4012c7b4c70f8b6fef611'
+        // });
+
+        map.setMapStyleV2({     
+            styleId: '51d49a37a8b7a64bffa194e32a7ca089'
+        });
+
+        
+    }
+</script>
