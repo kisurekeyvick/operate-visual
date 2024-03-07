@@ -30,7 +30,9 @@ const TopMenu: FC<IProps> = (props) => {
      * @param value 
      */
     const handleCascaderChange = (value: (string | number)[]) => {
-
+        if (value && Array.isArray(value) && value.length > 0) {
+            props.onChange && props.onChange(value);
+        }
     }
 
     useEffect(() => {
@@ -57,6 +59,8 @@ const TopMenu: FC<IProps> = (props) => {
                     className='TopMenu-mapSelect_control'
                     options={options} 
                     onChange={handleCascaderChange} 
+                    changeOnSelect
+                    expandTrigger="hover"
                     placeholder="请选择" 
                 />
             </div>

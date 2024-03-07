@@ -25,6 +25,8 @@ import TopMenu from '@/pages/dataV/topMenu';
 type Props = {}
 
 const DataVLayout: React.FC<Props> = (props) => {
+    /** 当前所在区域 */
+    const curAreaCode = useRef<string[]>([]);
     /** 图标数据 */
     const [chartSource, setChartSource] = useState<{
         leftTopData: any
@@ -92,13 +94,22 @@ const DataVLayout: React.FC<Props> = (props) => {
         });
     }
 
+    const handleTopMenuChange = (value: string[]) => {
+        curAreaCode.current = value;
+        timer.current.loadChartData && clearInterval(timer.current.loadChartData);
+        loadData();
+        timer.current.loadChartData = setInterval(() => {
+            loadData();
+        }, 1000 * 10);
+    }
+
     useEffect(() => {
         loadData();
         window.addEventListener('resize', debounceDataVResize);
     
         timer.current.loadChartData = setInterval(() => {
             loadData();
-        }, 1000 * 3);
+        }, 1000 * 10);
 
         return () =>  {
             window.removeEventListener('resize', debounceDataVResize);
@@ -110,7 +121,7 @@ const DataVLayout: React.FC<Props> = (props) => {
     return (
         <div className='dataV-layout'>
             <div className='dataV-layout_top'>
-                <TopMenu />
+                <TopMenu onChange={handleTopMenuChange} />
             </div>
 
             <div className='dataV-layout_left' key={`${payload.time}-left`}>
