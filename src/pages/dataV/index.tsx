@@ -17,6 +17,9 @@ import RightTop from '@/pages/dataV/chart/right-top';
 import RightCenter from '@/pages/dataV/chart/right-center';
 /** chart组件 */
 
+/** 地图 */
+import MapContainer from '@/pages/dataV/map';
+
 import TopMenu from '@/pages/dataV/topMenu';
 
 type Props = {}
@@ -118,7 +121,7 @@ const DataVLayout: React.FC<Props> = (props) => {
             </div>
 
             <div className='dataV-layout_center'>
-
+                <MapContainer />
             </div>
 
             <div className='dataV-layout_right' key={`${payload.time}-right`}>

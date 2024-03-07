@@ -1,0 +1,14 @@
+@import '@/assets/style/theme.scss';
+@import '@/assets/style/common.scss';
+@import '@/assets/style/math.scss';
+
+.MapContainer {
+    width: 100%;
+    height: 100%;
+
+    #MapID {
+        width: 100%;
+        height: 100%;
+        background-image: none !important;
+    }
+}

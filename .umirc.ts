@@ -14,6 +14,9 @@ export default defineConfig({
   links: [
     // { rel: 'stylesheet', href: 'https://fastly.jsdelivr.net/npm/qweather-icons@1.1.1/font/qweather-icons.css' }
   ],
+  scripts: [
+    { src: 'https://api.map.baidu.com/api?type=webgl&v=1.0&ak=E3OBr5OxScMJviE8AOVkRVg5tpNzkMrk' }
+  ],
   favicons: ['/favicon.ico'],
   title: '智慧城市数字中心',
   publicPath: '/',
