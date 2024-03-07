@@ -15,7 +15,7 @@ export default defineConfig({
     // { rel: 'stylesheet', href: 'https://fastly.jsdelivr.net/npm/qweather-icons@1.1.1/font/qweather-icons.css' }
   ],
   favicons: ['/favicon.ico'],
-  title: 'DataV系统',
+  title: '智慧城市数字中心',
   publicPath: '/',
   proxy: {
     '/geoapi': {
