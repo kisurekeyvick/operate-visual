@@ -111,7 +111,7 @@ const DataVLayout: React.FC<Props> = (props) => {
                 <TopMenu />
             </div>
 
-            <div className='dataV-layout_left'>
+            <div className='dataV-layout_left' key={`${payload.time}-left`}>
                 <LeftTop source={chartSource.leftTopData} payload={payload} />
                 <LeftCenter source={chartSource.leftCenterData} payload={payload} />
                 <LeftBottom source={chartSource.leftBottomData} payload={payload} />
@@ -121,7 +121,7 @@ const DataVLayout: React.FC<Props> = (props) => {
 
             </div>
 
-            <div className='dataV-layout_right'>
+            <div className='dataV-layout_right' key={`${payload.time}-right`}>
                 <RightTop source={chartSource.rightTopData} payload={payload} />
                 <RightCenter source={chartSource.rightCenterData} payload={payload} />
                 <RightBottom source={chartSource.rightBottomData} payload={payload} />

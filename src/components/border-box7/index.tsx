@@ -7,7 +7,7 @@ type Props = {
     [key: string]: any
 }
 
-const defaultColor = ['rgb(32 134 153)', 'rgba(128,128,128,0.5)']
+const defaultColor = ['rgb(32 134 153)', 'rgba(32,134,153, 0.5)', 'rgba(128,128,128,0.5)']
 
 const BorderBoxSeven: React.FC<Props> = forwardRef((props, ref) => {
     const { width, height, domRef } = useAutoResize(ref)
