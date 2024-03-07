@@ -8,7 +8,7 @@ const Layout: React.FC = () => {
     <ConfigProvider
       theme={{
         token: { 
-          colorPrimary: '#565656',
+          colorPrimary: '#19a0de',
           borderRadius: 2
         }
       }}

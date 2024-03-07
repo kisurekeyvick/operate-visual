@@ -41,4 +41,49 @@
             color: #999;
         }
     }
+
+    &-divider {
+        height: 100%;
+        display: inline-flex;
+        align-items: center;
+        margin: 0 vw(12);
+
+        .ant-divider-vertical {
+            height: vh(30);
+            color: rgba(208,208,208,.2) !important;
+            border-inline-start: 1px solid rgba(208,208,208,.2) !important;
+        }
+    }
+
+    &-mapSelect {
+        .ant-select-selector {
+            background-color: transparent !important;
+            border: 1px solid rgba(4,150,255,0.3) !important;
+            color: #fff !important;
+
+            .ant-select-selection-placeholder {
+                color: #fff !important;
+            }
+        }
+
+        .ant-select-clear {
+            color: $chartLineColor !important;
+            background-color: transparent !important;
+        }
+    }
+}
+
+.ant-select-dropdown {
+    background: rgba(8,36,66,.6) !important;
+    color: #fff !important;
+}
+
+.ant-cascader-menu-item-active {
+    background-color: $chartBorderColor !important;
+    color: #fff !important;
+    font-weight: normal !important;
+}
+
+.ant-cascader-menu-item-expand-icon {
+    color: #fff !important;
 }

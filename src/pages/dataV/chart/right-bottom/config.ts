@@ -79,7 +79,7 @@ export const buildChartData = (source: any): any => {
                     focus: 'series'
                 },
                 data: serieManData,
-                barWidth: '20',
+                barWidth: '27',
                 itemStyle: {
                     color: '#6889fc'
                 },
@@ -108,7 +108,7 @@ export const buildChartData = (source: any): any => {
                     focus: 'series'
                 },
                 data: serieWoManData,
-                barWidth: '20',
+                barWidth: '27',
                 itemStyle: {
                     color: '#fd6568'
                 },
