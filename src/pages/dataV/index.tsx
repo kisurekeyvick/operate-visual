@@ -96,10 +96,9 @@ const DataVLayout: React.FC<Props> = (props) => {
         loadData();
         window.addEventListener('resize', debounceDataVResize);
     
-        /** TODO：等所有接口都OK，再恢复 */
-        // timer.current.loadChartData = setInterval(() => {
-        //     loadData();
-        // }, 1000 * 10);
+        timer.current.loadChartData = setInterval(() => {
+            loadData();
+        }, 1000 * 3);
 
         return () =>  {
             window.removeEventListener('resize', debounceDataVResize);
