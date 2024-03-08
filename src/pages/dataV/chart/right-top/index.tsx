@@ -62,7 +62,7 @@ const RightTop: FC<IProps> = (props) => {
         <div className='RightTop'>
             <div className='RightTop-title'>
                 <BorderBoxSeven>
-                    <p className='RightTop-title_content'>学历统计</p>
+                    <p className='RightTop-title_content'>全国城市轨道交通基本情况</p>
                 </BorderBoxSeven>
             </div>
             <div className='RightTop-chart'>

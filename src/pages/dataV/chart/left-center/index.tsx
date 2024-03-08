@@ -57,7 +57,7 @@ const LeftCenter: FC<IProps> = (props) => {
         <div className='LeftCenter'>
             <div className='LeftCenter-title'>
                 <BorderBoxSeven>
-                    <p className='LeftCenter-title_content'>人员统计</p>
+                    <p className='LeftCenter-title_content'>全国轨道交通运行主要指标 </p>
                 </BorderBoxSeven>
             </div>
             <div className='LeftCenter-chart'>

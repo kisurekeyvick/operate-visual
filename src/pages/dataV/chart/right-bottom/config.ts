@@ -14,7 +14,7 @@ export const buildChartData = (source: any): any => {
 
     const randomVal = {
         legend: {
-            data: ['男党员', '女党员'],
+            data: ['运营里程', '在建路线'],
             top: '1%',
             right: '3%',
             textStyle: {
@@ -72,7 +72,7 @@ export const buildChartData = (source: any): any => {
         ],
         series: [
             {
-                name: '男党员',
+                name: '运营里程',
                 type: 'bar',
                 barGap: 0,
                 emphasis: {
@@ -102,7 +102,7 @@ export const buildChartData = (source: any): any => {
                 }
             },
             {
-                name: '女党员',
+                name: '在建路线',
                 type: 'bar',
                 emphasis: {
                     focus: 'series'

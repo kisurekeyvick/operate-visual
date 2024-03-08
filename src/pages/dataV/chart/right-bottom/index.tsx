@@ -61,7 +61,7 @@ const RightBottom: FC<IProps> = (props) => {
         <div className='RightBottom'>
             <div className='RightBottom-title'>
                 <BorderBoxSeven>
-                    <p className='RightBottom-title_content'>年龄性别分布统计</p>
+                    <p className='RightBottom-title_content'>全国城市轨道交通基本情况</p>
                 </BorderBoxSeven>
             </div>
             <div className='RightBottom-chart'>

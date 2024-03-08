@@ -1,5 +1,5 @@
 const randomValue = (number: number) => {
-    return Math.floor(Math.random() * number)
+    return Math.floor(Math.random() * number) + 10
 }
 
 const getLeftTopData = () => ([
@@ -10,25 +10,26 @@ const getLeftTopData = () => ([
 ])
 
 const getLeftCenterData = () => ([
-    ['A支部', randomValue(500)],
-    ['C支部', randomValue(350)],
-    ['D支部', randomValue(580)],
-    ['E支部', randomValue(750)],
-    ['F支部', randomValue(300)],
-    ['G支部', randomValue(450)],
-    ['H支部', randomValue(300)],
+    ['2018', randomValue(500)],
+    ['2019', randomValue(350)],
+    ['2020', randomValue(580)],
+    ['2021', randomValue(750)],
+    ['2022', randomValue(300)],
+    ['2023', randomValue(450)],
+    ['2024', randomValue(300)],
 ])
 
 const getLeftBottomData = () => ([
-    ['8年', randomValue(75)],
-    ['13年', randomValue(39)],
-    ['16年', randomValue(19)],
-    ['17年', randomValue(10)],
-    ['18年', randomValue(7)],
-    ['19年', randomValue(13)],
-    ['20年', randomValue(8)],
-    ['25年', randomValue(9)],
-    ['35年', randomValue(4)],
+    ['上海', randomValue(75)],
+    ['北京', randomValue(49)],
+    ['成都', randomValue(39)],
+    ['广州', randomValue(29)],
+    ['深圳', randomValue(20)],
+    ['杭州', randomValue(13)],
+    ['武汉', randomValue(10)],
+    ['重庆', randomValue(9)],
+    ['南京', randomValue(8)],
+    ['青岛', randomValue(7)],
 ])
 
 const getRightTopData = () => ([
@@ -37,17 +38,18 @@ const getRightTopData = () => ([
 ])
 
 const getRightCenterData = () => ([
-    { name: '18-35岁', value: randomValue(57) },
-    { name: '35-55岁', value: randomValue(87) },
-    { name: '55-75年', value: randomValue(31) },
-    { name: '75岁以上', value: randomValue(10) },
+    { name: '北京', value: randomValue(57) },
+    { name: '上海', value: randomValue(87) },
+    { name: '成都', value: randomValue(60) },
+    { name: '广州', value: randomValue(31) },
+    { name: '深圳', value: randomValue(10) },
 ])
 
 const getRightBottomData = () => ([
-    { name: '18-35岁', value: [randomValue(22), randomValue(35)] },
-    { name: '35-55岁', value: [randomValue(46), randomValue(41)] },
-    { name: '55-75年', value: [randomValue(19), randomValue(12)] },
-    { name: '75岁以上', value: [randomValue(4), randomValue(2)] },
+    { name: '2021', value: [randomValue(22), randomValue(35)] },
+    { name: '2022', value: [randomValue(46), randomValue(41)] },
+    { name: '2023', value: [randomValue(19), randomValue(12)] },
+    { name: '2024', value: [randomValue(4), randomValue(2)] },
 ])
 
 export const mockApi = {

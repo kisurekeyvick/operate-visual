@@ -61,7 +61,7 @@ const RightCenter: FC<IProps> = (props) => {
         <div className='RightCenter'>
             <div className='RightCenter-title'>
                 <BorderBoxSeven>
-                    <p className='RightCenter-title_content'>年龄统计</p>
+                    <p className='RightCenter-title_content'>全国运营里程TOP5</p>
                 </BorderBoxSeven>
             </div>
             <div className='RightCenter-chart'>

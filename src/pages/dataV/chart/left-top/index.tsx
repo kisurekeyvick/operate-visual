@@ -61,7 +61,7 @@ const LeftTop: FC<IProps> = (props) => {
         <div className='LeftTop'>
             <div className='LeftTop-title'>
                 <BorderBoxSeven>
-                    <p className='LeftTop-title_content'>学历统计</p>
+                    <p className='LeftTop-title_content'>指标</p>
                 </BorderBoxSeven>
             </div>
             <div className='LeftTop-chart'>
