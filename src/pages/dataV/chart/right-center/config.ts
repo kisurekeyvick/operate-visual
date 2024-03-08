@@ -88,7 +88,7 @@ export const buildChartData = (source: any): any => {
                             }
                             
                             //   return `${param.name}:${param.value}人`;
-                            return ` ${param.value}人`;
+                            return ` ${param.value}万公里`;
                         },
                         color: '#000',
                         fontSize: 9
