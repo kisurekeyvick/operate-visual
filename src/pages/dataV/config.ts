@@ -3,10 +3,10 @@ const randomValue = (number: number) => {
 }
 
 const getLeftTopData = () => ([
-    { value: randomValue(40), name: '博士' },
-    { value: randomValue(70), name: '大专' },
-    { value: randomValue(130), name: '本科' },
-    { value: randomValue(100), name: '硕士' },
+    { value: randomValue(40), name: '在建线路长' },
+    { value: randomValue(70), name: '规划线路长' },
+    { value: randomValue(130), name: '运营里程' },
+    { value: randomValue(100), name: '运营车公里' },
 ])
 
 const getLeftCenterData = () => ([
@@ -33,8 +33,8 @@ const getLeftBottomData = () => ([
 ])
 
 const getRightTopData = () => ([
-    { value: randomValue(40), name: '女' },
-    { value: randomValue(70), name: '男' },
+    { value: randomValue(40), name: '在建线路长' },
+    { value: randomValue(70), name: '规划线路长' },
 ])
 
 const getRightCenterData = () => ([

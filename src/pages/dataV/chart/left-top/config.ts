@@ -66,7 +66,8 @@ export const buildChartData = (source: any): any => {
                           return '';
                         }
                         
-                        return `${param.name}:${((param.value / total) * 100).toFixed(2)}%`;
+                        return param.name;
+                        // return `${param.name}:${((param.value / total) * 100).toFixed(2)}%`;
                     },
                     fontSize: 9,
                 },
