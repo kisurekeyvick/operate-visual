@@ -47,9 +47,9 @@
     }
 
     &-chart {
-        border: 1px solid $chartBorderColor;
+        border: 1px solid $chartLineColor;
         border-top: none;
-        margin: 0 -2px 0 -1px;
+        margin: 0 -2px 0 0px;
     }
 }
 

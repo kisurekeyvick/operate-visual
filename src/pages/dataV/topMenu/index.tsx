@@ -1,9 +1,9 @@
 import React, { FC, useState, useMemo, useEffect } from 'react';
-import { appStore } from '@/store/appStore';
+import { appStore, mapActionEnum } from '@/store/appStore';
 import { observer } from 'mobx-react-lite';
 import { Divider, Cascader } from 'antd';
 import Logo from '@/assets/img/logo.png';
-import { getOptions } from './config';
+import { getOptions, getPointsByArea } from './config';
 import type { IOption } from './config';
 import './index.scss';
 
@@ -14,6 +14,7 @@ interface IProps {
 
 const TopMenu: FC<IProps> = (props) => {
     const [options, setOptions] = useState<IOption[]>([])
+    const [locationVal, setLocationVal] = useState<any>(undefined);
 
     /**
      * @function
@@ -29,9 +30,19 @@ const TopMenu: FC<IProps> = (props) => {
      * @desc 切换地方
      * @param value 
      */
-    const handleCascaderChange = (value: (string | number)[]) => {
+    const handleCascaderChange = (value: any) => {
         if (value && Array.isArray(value) && value.length > 0) {
             props.onChange && props.onChange(value);
+            const areaInfo = getPointsByArea(value[value.length - 1]);
+            const { latitude, longitude } = areaInfo.point;
+            appStore.setMapPayload({
+                action: mapActionEnum.LOCATIONANDAREADRAW,
+                payload: {
+                    latitude, longitude,
+                    areaName: areaInfo.name
+                }
+            });
+            setLocationVal(value)
         }
     }
 
@@ -58,6 +69,7 @@ const TopMenu: FC<IProps> = (props) => {
                 <Cascader 
                     className='TopMenu-mapSelect_control'
                     options={options} 
+                    value={locationVal}
                     onChange={handleCascaderChange} 
                     changeOnSelect
                     expandTrigger="hover"

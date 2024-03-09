@@ -98,6 +98,5 @@ export const buildChartData = (source: any): any => {
         ]
     }
 
-    console.log('randomVal', JSON.stringify(randomVal))
     return randomVal
 }

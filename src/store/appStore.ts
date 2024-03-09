@@ -1,7 +1,6 @@
 import { makeAutoObservable, runInAction } from 'mobx';
 import Storage from '@/utils/storage';
 import { menuEnum } from '@/service/config/menu-config';
-import type { ComponentListItemType } from '@/pages/designer/canvas/index';
 import type { ComponentPropsConfigType } from '@/service/config/menu-config';
 import { storageEnum } from '@/service/enum/storageEnum';
 import { cloneDeep } from 'lodash';
@@ -54,8 +53,19 @@ export type GlobalCanvasCFGType = {
 }
 
 export type MomitorDataType = {
-    componentList: ComponentListItemType[]
+    componentList: any[]
     global: Partial<GlobalCanvasCFGType>
+    [key: string]: any
+}
+
+export enum mapActionEnum {
+    /** 定位以及画圈 */
+    LOCATIONANDAREADRAW = 'LOCATIONANDAREADRAW'
+}
+
+export type MapActionType = {
+    action: mapActionEnum | ''
+    payload: any
     [key: string]: any
 }
 
@@ -76,6 +86,8 @@ export const appStore = makeAutoObservable<{
     setGlobalLoading: (loading: boolean) => void
     momitorData: MomitorDataType | null
     setMomitorData: (momitorData: MomitorDataType) => void
+    mapAction: MapActionType
+    setMapPayload: (payload: Partial<MapActionType>) => void
 }>({
     /** 画布的操作 */
     canvasAction: {
@@ -157,5 +169,13 @@ export const appStore = makeAutoObservable<{
     momitorData: null,
     setMomitorData(momitorData) {
         this.momitorData = momitorData;
+    },
+    /** 百度地图 */
+    mapAction: {
+        action: '',
+        payload: null
+    },
+    setMapPayload(payload: any) {
+        this.mapAction = payload;
     }
 });

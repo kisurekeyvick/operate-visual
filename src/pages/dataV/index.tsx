@@ -117,7 +117,6 @@ const DataVLayout: React.FC<Props> = (props) => {
         }
     }, [])
 
-    console.log('chartSource', chartSource)
     return (
         <div className='dataV-layout'>
             <div className='dataV-layout_top'>
