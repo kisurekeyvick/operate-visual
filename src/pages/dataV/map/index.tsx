@@ -111,8 +111,8 @@ const MapContainer: FC<IProps> = (props) => {
 
             const boundary = new BMapGL.Boundary();
             let pointArray: any[] = []
-            map.setViewport([]);
-            
+            map.clearOverlays();
+
             boundary.get(areaName, (res: any) => {
                 const { boundaries } = res;
                 const count = boundaries.length;
