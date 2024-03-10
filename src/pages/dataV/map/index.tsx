@@ -69,9 +69,10 @@ const MapContainer: FC<IProps> = (props) => {
                 styleId: '51d49a37a8b7a64bffa194e32a7ca089'
             });
 
-            setTimeout(() => {
+            map.addEventListener('tilesloaded', () => {
+                message.destroy();
                 resolve(true);
-            }, 2000);
+            });
         });
     }
     
@@ -135,7 +136,7 @@ const MapContainer: FC<IProps> = (props) => {
         if (showMap.show) {
             handleAppMapAction();
         } else {
-            message.warning('地图还未初始化，请稍等片刻~');
+            message.info('地图正在初始化中，请稍等片刻~');
         }
     }, [appStore.mapAction])
 
