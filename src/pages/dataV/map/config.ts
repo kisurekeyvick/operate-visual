@@ -122,7 +122,11 @@ export const convertScatterData = (data: any): any => {
     return res;
 }
 
-export const buildChartData = (regions: any[] = []) => {
+export const buildChartData = (config: any = {
+    regions: [],
+    zoom: 1.23
+}) => {
+    const { regions, zoom, center } = config
     const data = convertScatterData(cloneDeep(scatterVal))
     const randomVal = {
         title: {
@@ -163,12 +167,15 @@ export const buildChartData = (regions: any[] = []) => {
         geo: {
             map: 'china',
             roam: true, //开启鼠标缩放和漫游
-            zoom: 1.23, //地图缩放级别
+            zoom, //地图缩放级别
             selectedMode: false, //选中模式：single | multiple
             left: 0,
             right: 0,
             top: 0,
             bottom: 0,
+            ...center && {
+                center
+            },
             layoutCenter: ['50%', '50%'], //设置后left/right/top/bottom等属性无效
             layoutSize: '100%',
             label: {

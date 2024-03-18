@@ -71,7 +71,23 @@ const MapContainer: FC<IProps> = (props) => {
                     },
                 },
             }];
-            const chartData: any = buildChartData(areaName ? regions : []);
+
+            let config = {};
+            if (areaName) {
+                const { cp } = value[0].properties
+                config = {
+                    regions,
+                    zoom: 3,
+                    center: cp
+                }
+            } else {
+                config = {
+                    regions: [],
+                    zoom: 1.23
+                }
+            }
+            
+            const chartData: any = buildChartData(config);
             /** 设置chart图表数据 */
             chartInfo.chartInstance!.setOption(chartData);
         }
