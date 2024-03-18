@@ -16,7 +16,6 @@ export default defineConfig({
   ],
   scripts: [
     { src: 'https://api.map.baidu.com/api?type=webgl&v=1.0&ak=E3OBr5OxScMJviE8AOVkRVg5tpNzkMrk' },
-    { src: '/src/assets/js/echarts-map-china.js' }
   ],
   favicons: ['/favicon.ico'],
   title: '智慧城市数字中心',

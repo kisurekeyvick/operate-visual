@@ -130,7 +130,7 @@ const DataVLayout: React.FC<Props> = (props) => {
             </div>
 
             <div className='dataV-layout_center'>
-                <MapContainer />
+                <MapContainer payload={payload} />
             </div>
 
             <div className='dataV-layout_right' key={`${payload.time}-right`}>
