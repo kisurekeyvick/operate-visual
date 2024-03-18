@@ -124,7 +124,6 @@ export const convertScatterData = (data: any): any => {
 
 export const buildChartData = () => {
     const data = convertScatterData(cloneDeep(scatterVal))
-    debugger
     const randomVal = {
         title: {
             //text: '已开通地铁城市概览',
