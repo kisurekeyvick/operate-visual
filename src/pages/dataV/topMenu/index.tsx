@@ -6,6 +6,7 @@ import Logo from '@/assets/img/logo.png';
 import { getOptions, getPointsByArea } from './config';
 import type { IOption } from './config';
 import './index.scss';
+import { cloneDeep } from 'lodash';
 
 interface IProps {
     onChange?: Function
@@ -33,17 +34,26 @@ const TopMenu: FC<IProps> = (props) => {
     const handleCascaderChange = (value: any) => {
         if (value && Array.isArray(value) && value.length > 0) {
             props.onChange && props.onChange(value);
-            const areaInfo = getPointsByArea(value[value.length - 1]);
-            const { latitude, longitude } = areaInfo.point;
+            // const areaInfo = getPointsByArea(value[value.length - 1]);
+            // const { latitude, longitude } = areaInfo.point;
             appStore.setMapPayload({
                 action: mapActionEnum.LOCATIONANDAREADRAW,
                 payload: {
-                    latitude, longitude,
-                    areaName: areaInfo.name
+                    value: cloneDeep(value),
+                    areaName: value[0].properties.name
                 }
             });
-            setLocationVal(value)
+        } else if (!value) {
+            appStore.setMapPayload({
+                action: mapActionEnum.LOCATIONANDAREADRAW,
+                payload: {
+                    value: undefined,
+                    areaName: ''
+                }
+            });
         }
+
+        setLocationVal(value)
     }
 
     useEffect(() => {
@@ -72,6 +82,7 @@ const TopMenu: FC<IProps> = (props) => {
                     value={locationVal}
                     onChange={handleCascaderChange} 
                     changeOnSelect
+                    allowClear
                     expandTrigger="hover"
                     placeholder="请选择" 
                 />

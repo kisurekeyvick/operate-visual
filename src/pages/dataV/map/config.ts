@@ -122,7 +122,7 @@ export const convertScatterData = (data: any): any => {
     return res;
 }
 
-export const buildChartData = () => {
+export const buildChartData = (regions: any[] = []) => {
     const data = convertScatterData(cloneDeep(scatterVal))
     const randomVal = {
         title: {
@@ -132,15 +132,15 @@ export const buildChartData = () => {
                 color: '#fff'
             }
         },
-        legend: {
-            data: ['Metro City'], //与series的name属性对应
-            orient: 'vertical',
-            y: 'bottom',
-            x: 'right',
-            textStyle: {
-                color: '#fff'
-            }
-        },
+        // legend: {
+        //     data: ['Metro City'], //与series的name属性对应
+        //     orient: 'vertical',
+        //     y: 'bottom',
+        //     x: 'right',
+        //     textStyle: {
+        //         color: '#fff'
+        //     }
+        // },
         tooltip: {
             trigger: 'item',
             formatter: function(params: any) {
@@ -156,7 +156,9 @@ export const buildChartData = () => {
             },
             textStyle: {
                 color: '#fff'
-            }
+            },
+            y: 'bottom',
+            x: '25%',
         },
         geo: {
             map: 'china',
@@ -176,14 +178,22 @@ export const buildChartData = () => {
             },
             itemStyle: {
                 normal: {
+                    /** 地区默认颜色 */
                     areaColor: '#101f32',
+                    /** 边框描绘 */
                     borderWidth: 1.1,
+                    /** 片区边框颜色 */
                     borderColor: '#43d0d6'
                 },
+                /** 高亮状态下的多边形和标签样式 */
                 emphasis: {
-                    areaColor: '#069'
+                    /** 高亮区域背景颜色 */
+                    areaColor: '#069',
+                    shadowBlur: 20,
+                    shadowColor: 'rgba(0, 0, 0, 0.5)'
                 }
-            }
+            },
+            regions,
         },
         series: [{
             name: 'Metro City',

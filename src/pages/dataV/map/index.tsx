@@ -60,6 +60,23 @@ const MapContainer: FC<IProps> = (props) => {
         }
     }, [payload])
 
+    useEffect(() => {
+        if (appStore.mapAction.action === mapActionEnum.LOCATIONANDAREADRAW) {
+            const { value, areaName } = appStore.mapAction.payload;
+            const regions = [{
+                name: areaName, 
+                itemStyle: {
+                    normal: {
+                        areaColor: "#069", 
+                    },
+                },
+            }];
+            const chartData: any = buildChartData(areaName ? regions : []);
+            /** 设置chart图表数据 */
+            chartInfo.chartInstance!.setOption(chartData);
+        }
+    }, [appStore.mapAction])
+
     return (
         <div className='MapContainer'>
             <div id="MapID"></div>

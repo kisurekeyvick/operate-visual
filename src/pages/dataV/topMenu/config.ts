@@ -1,5 +1,8 @@
+import china from '@/pages/dataV/map/china.json';
+import { cloneDeep } from 'lodash';
+
 export interface IOption {
-    value: string
+    value: any
     label: string;
     children?: IOption[];
 }
@@ -46,27 +49,38 @@ export const getPointsByArea = (code: string) => {
   return pointList[code];
 }
 
-export const getOptions = (): IOption[] => ([
-    {
-      value: 'shanghai',
-      label: '上海市',
-      children: [
-        {
-          value: 'fenxianqu',
-          label: '奉贤区',
-        },
-        {
-          value: 'pudongxingqu',
-          label: '浦东新区',
-        },
-        {
-          value: 'jinganqu',
-          label: '静安区',
-        },
-        {
-          value: 'xuhuiqu',
-          label: '徐汇区',
-        },
-      ],
-    },
-])
+export const getOptions = (): IOption[] => {
+  return cloneDeep(china).features.map(item => {
+    return {
+      value: item,
+      label: item.properties.name,
+      children: []
+    }
+  })
+
+  
+  // return [
+  //   {
+  //     value: 'shanghai',
+  //     label: '上海市',
+  //     children: [
+  //       {
+  //         value: 'fenxianqu',
+  //         label: '奉贤区',
+  //       },
+  //       {
+  //         value: 'pudongxingqu',
+  //         label: '浦东新区',
+  //       },
+  //       {
+  //         value: 'jinganqu',
+  //         label: '静安区',
+  //       },
+  //       {
+  //         value: 'xuhuiqu',
+  //         label: '徐汇区',
+  //       },
+  //     ],
+  //   },
+  // ]
+}
