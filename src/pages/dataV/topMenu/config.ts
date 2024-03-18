@@ -5,6 +5,7 @@ export interface IOption {
     value: any
     label: string;
     children?: IOption[];
+    [key: string]: any
 }
 
 const pointList: any = {
@@ -52,8 +53,9 @@ export const getPointsByArea = (code: string) => {
 export const getOptions = (): IOption[] => {
   return cloneDeep(china).features.map(item => {
     return {
-      value: item,
+      value: item.id,
       label: item.properties.name,
+      info: item,
       children: []
     }
   })

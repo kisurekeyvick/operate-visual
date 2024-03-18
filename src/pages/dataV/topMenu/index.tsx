@@ -31,19 +31,8 @@ const TopMenu: FC<IProps> = (props) => {
      * @desc 切换地方
      * @param value 
      */
-    const handleCascaderChange = (value: any) => {
-        if (value && Array.isArray(value) && value.length > 0) {
-            props.onChange && props.onChange(value);
-            // const areaInfo = getPointsByArea(value[value.length - 1]);
-            // const { latitude, longitude } = areaInfo.point;
-            appStore.setMapPayload({
-                action: mapActionEnum.LOCATIONANDAREADRAW,
-                payload: {
-                    value: cloneDeep(value),
-                    areaName: value[0].properties.name
-                }
-            });
-        } else if (!value) {
+    const handleCascaderChange = (code: string[]) => {
+        if (!code) {
             appStore.setMapPayload({
                 action: mapActionEnum.LOCATIONANDAREADRAW,
                 payload: {
@@ -51,9 +40,23 @@ const TopMenu: FC<IProps> = (props) => {
                     areaName: ''
                 }
             });
+        } else {
+            const value = options.filter(item => item.value === code[0])
+            if (value && Array.isArray(value) && value.length > 0) {
+                props.onChange && props.onChange(value);
+                // const areaInfo = getPointsByArea(value[value.length - 1]);
+                // const { latitude, longitude } = areaInfo.point;
+                appStore.setMapPayload({
+                    action: mapActionEnum.LOCATIONANDAREADRAW,
+                    payload: {
+                        value: cloneDeep(value[0].info),
+                        areaName: value[0].info.properties.name
+                    }
+                });
+            }
         }
 
-        setLocationVal(value)
+        setLocationVal(code)
     }
 
     useEffect(() => {

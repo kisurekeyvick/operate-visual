@@ -74,7 +74,7 @@ const MapContainer: FC<IProps> = (props) => {
 
             let config = {};
             if (areaName) {
-                const { cp } = value[0].properties
+                const { cp } = value.properties
                 config = {
                     regions,
                     zoom: 3,
