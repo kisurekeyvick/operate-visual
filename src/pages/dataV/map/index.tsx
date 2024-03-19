@@ -3,8 +3,7 @@ import { appStore, mapActionEnum } from '@/store/appStore';
 import { observer } from 'mobx-react-lite';
 import * as echarts from 'echarts';
 import china from './china.json';
-import { scatterGeo, scatterVal, convertScatterData,
-    buildChartData
+import {  buildChartData, getRegionInfo
 } from './config';
 import { dataVActionEnum } from '@/service/enum/dataVEnum';
 import './index.scss';
@@ -29,7 +28,54 @@ const MapContainer: FC<IProps> = (props) => {
         graph: null,
         chartInstance: null
     });
+    const chartInfoRef = useRef<{
+        graph: HTMLElement | null,
+        chartInstance: echarts.ECharts |null
+      }>({
+        graph: null,
+        chartInstance: null
+    });
+    /** 选中的区域，用于比较数据 */
+    const compareRegionList = useRef<string[]>([])
 
+    /**
+     * @function
+     * @desc 监听地图点击
+     * @param params 
+     */
+    const listenChartClick = (params: any) => {
+        const { name } = params;
+        const index = compareRegionList.current.findIndex(i => i === name);
+        if (index > -1) {
+            compareRegionList.current.splice(index, 1);
+        } else {
+            compareRegionList.current.push(name);
+        }
+
+        /** 开始执行选中效果 */
+        const regions = compareRegionList.current.map(item => {
+            return {
+                name: item, 
+                itemStyle: {
+                    normal: {
+                        areaColor: "#069", 
+                    },
+                },
+            }
+        })
+        const config = {
+            zoom: 1.23,
+            regions
+        };
+        const chartData: any = buildChartData(config);
+            /** 设置chart图表数据 */
+        chartInfoRef.current.chartInstance!.setOption(chartData);
+    }
+
+    /**
+     * @function
+     * @desc 初始化地图
+     */
     const initChart = () => {
         const graph = document.getElementById('MapID')!;
         const chartInstance = echarts.init(graph as any);
@@ -37,6 +83,11 @@ const MapContainer: FC<IProps> = (props) => {
             graph,
             chartInstance
         });
+        chartInfoRef.current = {
+            graph,
+            chartInstance
+        };
+        chartInstance.on('click', listenChartClick)
     }
 
     useEffect(() => {
@@ -62,6 +113,7 @@ const MapContainer: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (appStore.mapAction.action === mapActionEnum.LOCATIONANDAREADRAW) {
+            compareRegionList.current = [];
             const { value, areaName } = appStore.mapAction.payload;
             const regions = [{
                 name: areaName, 
@@ -83,7 +135,8 @@ const MapContainer: FC<IProps> = (props) => {
             } else {
                 config = {
                     regions: [],
-                    zoom: 1.23
+                    zoom: 1.23,
+                    center: [104.114129, 37.550339]
                 }
             }
             

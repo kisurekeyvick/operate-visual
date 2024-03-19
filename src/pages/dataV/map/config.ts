@@ -1,4 +1,5 @@
 import { cloneDeep } from "lodash";
+import china from '@/pages/dataV/map/china.json';
 
 //城市经纬度
 export const scatterGeo: any = {
@@ -226,4 +227,14 @@ export const buildChartData = (config: any = {
     }
 
     return randomVal
+}
+
+/**
+ * @function
+ * @desc 获取区域信息
+ * @param name 
+ * @returns 
+ */
+export const getRegionInfo = (name: string) => {
+    return china.features.find(item => item.properties.name === name)
 }

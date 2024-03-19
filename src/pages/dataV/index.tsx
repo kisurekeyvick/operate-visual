@@ -19,6 +19,8 @@ import RightCenter from '@/pages/dataV/chart/right-center';
 
 /** 地图 */
 import MapContainer from '@/pages/dataV/map';
+/** 弹窗 数据比较 */
+import CompareData from '@/pages/dataV/compareData';
 
 import TopMenu from '@/pages/dataV/topMenu';
 
@@ -57,6 +59,16 @@ const DataVLayout: React.FC<Props> = (props) => {
     }>({
         loadChartData: null
     });
+    /** 展示比较数据弹窗 */
+    const [compareDataDialog, setCompareDataDialog] = useState<{
+        show: boolean
+        source: {
+            [key: string]: any
+        }
+    }>({
+        show: false,
+        source: {}
+    })
 
     /**
      * @function
@@ -69,6 +81,17 @@ const DataVLayout: React.FC<Props> = (props) => {
             time: Date.now()
         });
     }, 200);
+
+    /**
+     * @function
+     * @desc 弹窗展示比较数据
+     */
+    const handleCloseCompareData = () => {
+        setCompareDataDialog({
+            ...compareDataDialog,
+            show: false
+        })
+    }
 
     const loadData = () => {
         Promise.all([
@@ -131,6 +154,13 @@ const DataVLayout: React.FC<Props> = (props) => {
 
             <div className='dataV-layout_center'>
                 <MapContainer payload={payload} />
+
+                { compareDataDialog.show && (
+                    <CompareData 
+                        {...compareDataDialog}
+                        onClose={handleCloseCompareData}
+                    />
+                ) }
             </div>
 
             <div className='dataV-layout_right' key={`${payload.time}-right`}>

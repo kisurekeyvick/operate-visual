@@ -1,0 +1,9 @@
+@import '@/assets/style/theme.scss';
+@import '@/assets/style/common.scss';
+@import '@/assets/style/math.scss';
+
+.CompareData-modal {
+    .ant-modal-content {
+        background-color: $chartBorderColor;
+    }
+}
