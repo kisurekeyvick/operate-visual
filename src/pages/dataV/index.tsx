@@ -1,6 +1,6 @@
 import { storageEnum } from '@/service/enum/storageEnum';
 import { Storage } from '@/utils/storage';
-import { appStore } from '@/store/appStore';
+import { appStore, compareRegionsActionEnum } from '@/store/appStore';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState } from 'react';
 import { dataVActionEnum } from '@/service/enum/dataVEnum';
@@ -139,6 +139,18 @@ const DataVLayout: React.FC<Props> = (props) => {
             timer.current.loadChartData && clearInterval(timer.current.loadChartData);
         }
     }, [])
+
+    useEffect(() => {
+        const { action, payload } = appStore?.compareRegionsAction;
+        if (action === compareRegionsActionEnum.SHOWCOMPARE) {
+            /** 进行展示 */
+            /** TODO: 此处是接口获取数据 */
+            setCompareDataDialog({
+                show: true,
+                source: {}
+            });
+        }
+    }, [appStore.compareRegionsAction])
 
     return (
         <div className='dataV-layout'>

@@ -1,5 +1,5 @@
 import React, { FC, useState, useMemo, useEffect } from 'react';
-import { appStore, mapActionEnum } from '@/store/appStore';
+import { appStore, mapActionEnum, compareRegionsActionEnum } from '@/store/appStore';
 import { observer } from 'mobx-react-lite';
 import { Divider, Cascader } from 'antd';
 import Logo from '@/assets/img/logo.png';
@@ -28,10 +28,23 @@ const TopMenu: FC<IProps> = (props) => {
 
     /**
      * @function
+     * @desc 弹窗展示比较的数据
+     */
+    const handleShowCompare = () => {
+        appStore.setCompareRegionsAction({
+            action: compareRegionsActionEnum.SHOWCOMPARE,
+            payload: {}
+        })
+    }
+
+    /**
+     * @function
      * @desc 切换地方
      * @param value 
      */
     const handleCascaderChange = (code: string[]) => {
+        appStore.setCompareRegions([]);
+
         if (!code) {
             appStore.setMapPayload({
                 action: mapActionEnum.LOCATIONANDAREADRAW,
@@ -90,8 +103,23 @@ const TopMenu: FC<IProps> = (props) => {
                     placeholder="请选择" 
                 />
             </div>
+            {
+                appStore.compareRegions.length > 1 && (
+                    <>
+                        <div className='TopMenu-divider'>
+                            <Divider type="vertical" />
+                        </div>
+                        <div 
+                            className='TopMenu-compare'
+                            onClick={handleShowCompare}
+                        >
+                            <span>区域比较</span>
+                        </div>
+                    </>
+                )
+            }
         </div>
     )
 }
 
-export default TopMenu
+export default observer(TopMenu)

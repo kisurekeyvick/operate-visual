@@ -71,6 +71,24 @@
             background-color: transparent !important;
         }
     }
+
+    &-compare {
+        span {
+            color: #ddd;
+            cursor: pointer;
+            font-size: 16px;
+            border: 1px solid rgba(4,150,255,0.3);
+            border-radius: 2px;
+            display: inline-block;
+            padding: 4px 12px;
+            font-family: YouShe;
+
+            &:hover {
+                box-shadow: 0 0 0 2px rgba(25,225,255,0.1);
+                color: #fff;
+            }
+        }
+    }
 }
 
 .ant-select-dropdown {

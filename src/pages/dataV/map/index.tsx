@@ -63,12 +63,15 @@ const MapContainer: FC<IProps> = (props) => {
                 },
             }
         })
+        /** 更新store，存储比较的区域 */
+        appStore.setCompareRegions(compareRegionList.current);
+        /** 更新选中内容展示 */
         const config = {
             zoom: 1.23,
             regions
         };
         const chartData: any = buildChartData(config);
-            /** 设置chart图表数据 */
+        /** 设置chart图表数据 */
         chartInfoRef.current.chartInstance!.setOption(chartData);
     }
 

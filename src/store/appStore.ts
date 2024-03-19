@@ -69,6 +69,16 @@ export type MapActionType = {
     [key: string]: any
 }
 
+export enum compareRegionsActionEnum {
+    SHOWCOMPARE = 'SHOWCOMPARE'
+}
+
+export type CompareRegionsActionType = {
+    action: compareRegionsActionEnum | ''
+    payload: any
+    [key: string]: any
+}
+
 export const appStore = makeAutoObservable<{
     canvasAction: CanvasActionType
     setCanvasAction: (action: CanvasActionType) => void
@@ -88,6 +98,10 @@ export const appStore = makeAutoObservable<{
     setMomitorData: (momitorData: MomitorDataType) => void
     mapAction: MapActionType
     setMapPayload: (payload: Partial<MapActionType>) => void
+    compareRegions: string[]
+    setCompareRegions: (regions: string[]) => void
+    compareRegionsAction: CompareRegionsActionType
+    setCompareRegionsAction: (payload: Partial<CompareRegionsActionType>) => void
 }>({
     /** 画布的操作 */
     canvasAction: {
@@ -177,5 +191,18 @@ export const appStore = makeAutoObservable<{
     },
     setMapPayload(payload: any) {
         this.mapAction = payload;
-    }
+    },
+    /** 比较区域数据 */
+    compareRegions: [],
+    setCompareRegions(regions: string[]) {
+        this.compareRegions = [...regions];
+    },
+    /** 比较区域数据事件 */
+    compareRegionsAction: {
+        action: '',
+        payload: null
+    },
+    setCompareRegionsAction(payload: any) {
+        this.compareRegionsAction = payload;
+    },
 });
