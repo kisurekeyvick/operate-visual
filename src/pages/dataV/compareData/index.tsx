@@ -14,7 +14,7 @@ interface IProps {
 }
 
 const CompareData: FC<IProps> = (props) => {
-    const [locationVal, setLocationVal] = useState<any>(undefined);
+    const [locationVal, setLocationVal] = useState<string[]>([]);
     const { source, payload } = props;
 
     /**
@@ -33,9 +33,7 @@ const CompareData: FC<IProps> = (props) => {
     }
 
     const list = useMemo(() => {
-
-
-        return appStore.compareRegions.map((areaName) => {
+        return locationVal.map((areaName) => {
             return {
                 areaName,
                 /** 运营里程 */
@@ -64,18 +62,24 @@ const CompareData: FC<IProps> = (props) => {
             <BorderBoxSeven>
                 <div className='compare-content'>
                     <div className='search-control'>
-                        <Cascader 
-                            className='search-control_mapSelect'
-                            options={ChinaArea} 
-                            value={locationVal}
-                            onChange={handleCascaderChange} 
-                            changeOnSelect
-                            allowClear
-                            expandTrigger="hover"
-                            placeholder="请选择" 
-                            multiple
-                            maxTagCount={4}
-                        />
+                        <div className='search-control__item'>
+                            <span className='search-control__item-label'>区域：</span>
+                            <Cascader 
+                                className='search-control_mapSelect'
+                                options={ChinaArea} 
+                                value={locationVal}
+                                onChange={handleCascaderChange} 
+                                changeOnSelect
+                                allowClear
+                                expandTrigger="hover"
+                                placeholder="请选择" 
+                                multiple
+                                maxTagCount={4}
+                                style={{
+                                    width: '100%'
+                                }}
+                            />
+                        </div>
                     </div>
 
                     <div className='comparelist'>
