@@ -1,4 +1,4 @@
-import china from '@/pages/dataV/map/china.json';
+import china from '@/utils/chinaUtil/china.json';
 import { cloneDeep } from 'lodash';
 
 export interface IOption {

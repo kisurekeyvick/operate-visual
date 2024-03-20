@@ -9,12 +9,27 @@
         background-color: transparent; //$chartBorderColor;
     }
 
+    .compare-content {
+        height: 500px;
+    }
+
+    .search-control {
+        &_mapSelect {
+            @include CascaderStyle;
+
+            .ant-select-selection-item {
+                color: #fff;
+                background-color: $chartLineColor !important;
+            }
+        }
+    }
+
     .comparelist {
         display: flex;
         align-items: center;
         position: relative;
         z-index: 100;
-        // border: 1px solid $chartShadowColor;
+        height: 100%;
 
         .comparelist-item {
             flex: 1;

@@ -2,7 +2,7 @@ import React, { FC, useState, useMemo, useEffect, useRef } from 'react';
 import { appStore, mapActionEnum } from '@/store/appStore';
 import { observer } from 'mobx-react-lite';
 import * as echarts from 'echarts';
-import china from './china.json';
+import china from '@/utils/chinaUtil/china.json';
 import {  buildChartData, getRegionInfo
 } from './config';
 import { dataVActionEnum } from '@/service/enum/dataVEnum';

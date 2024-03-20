@@ -1,4 +1,4 @@
-import china from '@/utils/China.json';
+import china from '@/utils/chinaUtil/china.json';
 import * as echarts from 'echarts'; //全局引入 ，可按需引入
 import { useEffect, useRef } from 'react';
  

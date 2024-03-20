@@ -1,5 +1,5 @@
 import { cloneDeep } from "lodash";
-import china from '@/pages/dataV/map/china.json';
+import china from '@/utils/chinaUtil/china.json';
 
 //城市经纬度
 export const scatterGeo: any = {

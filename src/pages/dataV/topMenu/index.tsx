@@ -42,7 +42,7 @@ const TopMenu: FC<IProps> = (props) => {
      * @desc 切换地方
      * @param value 
      */
-    const handleCascaderChange = (code: string[]) => {
+    const handleCascaderChange: any = (code: string[]) => {
         appStore.setCompareRegions([]);
 
         if (!code) {
@@ -103,21 +103,15 @@ const TopMenu: FC<IProps> = (props) => {
                     placeholder="请选择" 
                 />
             </div>
-            {
-                appStore.compareRegions.length > 1 && (
-                    <>
-                        <div className='TopMenu-divider'>
-                            <Divider type="vertical" />
-                        </div>
-                        <div 
-                            className='TopMenu-compare'
-                            onClick={handleShowCompare}
-                        >
-                            <span>区域比较</span>
-                        </div>
-                    </>
-                )
-            }
+            <div className='TopMenu-divider'>
+                <Divider type="vertical" />
+            </div>
+            <div 
+                className='TopMenu-compare'
+                onClick={handleShowCompare}
+            >
+                <span>区域比较</span>
+            </div>
         </div>
     )
 }
