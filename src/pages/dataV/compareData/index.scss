@@ -3,7 +3,73 @@
 @import '@/assets/style/math.scss';
 
 .CompareData-modal {
+    height: 100%;
+
     .ant-modal-content {
-        background-color: $chartBorderColor;
+        background-color: transparent; //$chartBorderColor;
+    }
+
+    .comparelist {
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 100;
+        // border: 1px solid $chartShadowColor;
+
+        .comparelist-item {
+            flex: 1;
+            padding: 12px 0;
+
+            &.indicator {
+                color: #fff;
+                font-family: YouShe;
+                font-size: 20px;
+                flex:none;
+                flex-basis: 130px;
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                background-color: $chartBorderColor;
+                animation: bounceInLeft 0.5s;
+            }
+
+            &.dragable {
+                cursor: move;
+
+                &:hover {
+                    background-color: $chartBorderColor;
+                }
+
+                // &.even {
+                //     animation: fadeInDown 0.5s;
+                // }
+
+                // &.odd {
+                //     animation: fadeInUp 0.5s;
+                // }
+            }
+
+            .indicator-value,
+            .indicator-item {
+                height: 40px;
+                line-height: 40px;
+                padding: 0 24px;
+                border-bottom: 1px solid $chartShadowColor;
+                color: #fff;
+                white-space: nowrap;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+        }
+
+        .scroll-box {
+            margin-left: 120px;
+            width: calc(100% - 120px);
+            overflow: auto;
+            display: flex;
+        }
     }
 }
