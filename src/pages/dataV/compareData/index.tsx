@@ -80,7 +80,7 @@ const CompareData: FC<IProps> = (props) => {
             footer={null}
             open
             wrapClassName='CompareData-modal'
-            width={750}
+            width={850}
             maskClosable={false}
         >
             <BorderBoxSeven>
