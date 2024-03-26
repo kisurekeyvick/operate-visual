@@ -4,6 +4,7 @@
 
 $comparelistHeight: 500px;
 $indicatorLabelWidth: 145px;
+$searchHeight: 56px;
 
 .CompareData-modal {
     height: 100%;
@@ -13,6 +14,8 @@ $indicatorLabelWidth: 145px;
     }
 
     .compare-content {
+        height: calc($comparelistHeight + $searchHeight);
+
         .compare-spin {
             color: #fff;
 
