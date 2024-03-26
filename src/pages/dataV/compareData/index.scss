@@ -2,6 +2,9 @@
 @import '@/assets/style/common.scss';
 @import '@/assets/style/math.scss';
 
+$comparelistHeight: 500px;
+$indicatorLabelWidth: 145px;
+
 .CompareData-modal {
     height: 100%;
 
@@ -29,7 +32,8 @@
 
         &__item {
             display: grid;
-            grid-template-columns: 60px 1fr;
+            grid-template-columns: 60px 1fr 100px;
+            grid-gap: 12px;
 
             &-label {
                 color: #fff;
@@ -37,7 +41,19 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: flex-end;
-                font-size: 18px;
+                font-size: 20px;
+            }   
+        }
+
+        &_btn {
+            background-color: $chartBorderColor;
+            font-family: YouShe;
+            font-size: 18px;
+            align-items: center;
+            display: inline-flex;
+
+            &:hover {
+                background-color: $chartShadowColor;
             }
         }
 
@@ -56,25 +72,11 @@
         align-items: center;
         position: relative;
         z-index: 100;
-        height: 245px;
+        height: $comparelistHeight;
 
         .comparelist-item {
             flex: 1;
             // padding: 12px 0;
-
-            &.indicator {
-                color: #fff;
-                font-family: YouShe;
-                font-size: 20px;
-                flex:none;
-                flex-basis: 130px;
-                position: absolute;
-                left: 0;
-                top: 0;
-                background-color: $chartBorderColor;
-                animation: bounceInLeft 0.5s;
-                border-right: 1px solid $chartShadowColor;
-            }
 
             &.dragable {
                 cursor: move;
@@ -100,18 +102,71 @@
                 border-bottom: 1px solid $chartShadowColor;
                 color: #fff;
                 white-space: nowrap;
+                font-size: 18px;
 
                 &:last-child {
                     border-bottom: none;
+                    height: 180px;
+                }
+
+                &.multiple {
+                    padding: 0
+                }
+            }
+
+            &.indicator {
+                color: #fff;
+                font-family: YouShe;
+                flex:none;
+                flex-basis: $indicatorLabelWidth;
+                width: $indicatorLabelWidth;
+                position: absolute;
+                left: 0;
+                top: 0;
+                background-color: $chartBorderColor;
+                animation: bounceInLeft 0.5s;
+                border-right: 1px solid $chartShadowColor;
+                height: 100%;
+
+                .indicator-item {
+                    font-size: 22px !important;
+
+                    &_main {
+                        padding-left: 24px;
+                    }
+
+                    &_subIndicator {
+                        font-size: 18px !important;
+                        padding-left: 36px;
+                    }
+                }
+            }
+
+            .indicator-value_item {
+                border-bottom: 1px solid $chartShadowColor;
+                width: 100%;
+                text-indent: 24px;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                &.hidden {
+                    opacity: 0;
+                }
+
+                &.borderTop {
+                    border-top: 1px solid $chartShadowColor;
                 }
             }
         }
 
         .scroll-box {
-            margin-left: 120px;
-            width: calc(100% - 120px);
+            margin-left: calc($indicatorLabelWidth);
+            width: calc(100% - $indicatorLabelWidth);
             overflow: auto;
             display: flex;
+            height: 100%;
         }
     }
 }

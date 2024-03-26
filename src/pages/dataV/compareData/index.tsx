@@ -1,5 +1,5 @@
-import { Modal, Cascader, message, Spin } from 'antd';
-import { LoadingOutlined } from '@ant-design/icons';
+import { Modal, Cascader, message, Spin, Button } from 'antd';
+import { DownloadOutlined } from '@ant-design/icons';
 import React, { FC, useState, useMemo, useEffect } from 'react';
 import BorderBoxSeven from '@/components/border-box7';
 import { debounce } from 'lodash';
@@ -58,7 +58,20 @@ const CompareData: FC<IProps> = (props) => {
                     /** 供电电压 */
                     supplyVoltage: (Math.random() * 10).toFixed(2),
                     /** 综合参数 */
-                    comprehensiveParameters: ''
+                    comprehensiveParameters: {
+                        /** 在建线路数 */
+                        lineNumber: 5,
+                        /** 乘客满意度 */
+                        passengerSatisfaction: '非常满意',
+                        /** 日均客运量 */
+                        dailyPassengerVolume: (Math.random() * 1000).toFixed(2),
+                        /** 平均票价 */
+                        averageFare: 5,
+                        /** 规划线路数 */
+                        plannedLineNumber: (Math.random() * 20).toFixed(0),
+                        /** 规划运营里程 */
+                        plannedOperatingMileage: (Math.random() * 1000).toFixed(2)
+                    }
                 }
             });
             setList(nextList);
@@ -103,6 +116,8 @@ const CompareData: FC<IProps> = (props) => {
                                     width: '100%'
                                 }}
                             />
+
+                            <Button className='search-control_btn' icon={<DownloadOutlined />} type='primary'>导出</Button>
                         </div>
                     </div>
 
@@ -119,7 +134,15 @@ const CompareData: FC<IProps> = (props) => {
                                 <div className='indicator-item'>路线长度</div>
                                 <div className='indicator-item'>客运量</div>
                                 <div className='indicator-item'>供电电压</div>
-                                <div className='indicator-item'>综合参数</div>
+                                <div className='indicator-item multiple'>
+                                    <div className='indicator-item_main'>综合参数</div>
+                                    <div className='indicator-item_subIndicator'>在建线路数</div>
+                                    <div className='indicator-item_subIndicator'>乘客满意度</div>
+                                    <div className='indicator-item_subIndicator'>日均客运量</div>
+                                    <div className='indicator-item_subIndicator'>平均票价</div>
+                                    <div className='indicator-item_subIndicator'>规划线路数</div>
+                                    <div className='indicator-item_subIndicator'>规划运营里程</div>
+                                </div>
                             </div>
                             <div className='scroll-box'>
                                 {
@@ -138,7 +161,15 @@ const CompareData: FC<IProps> = (props) => {
                                                 <div className='indicator-value'>{listItem.lineLength} 公里</div>
                                                 <div className='indicator-value'>{listItem.passengerVolume} 万次</div>
                                                 <div className='indicator-value'>{listItem.supplyVoltage} 伏</div>
-                                                <div className='indicator-value'>{listItem.comprehensiveParameters}</div>
+                                                <div className='indicator-value multiple'>
+                                                    <div className='indicator-value_item hidden'>hiden</div>
+                                                    <div className='indicator-value_item borderTop'>{listItem.comprehensiveParameters.lineNumber}</div>
+                                                    <div className='indicator-value_item'>{listItem.comprehensiveParameters.passengerSatisfaction}</div>
+                                                    <div className='indicator-value_item'>{listItem.comprehensiveParameters.dailyPassengerVolume} 万次</div>
+                                                    <div className='indicator-value_item'>{listItem.comprehensiveParameters.averageFare} 元</div>
+                                                    <div className='indicator-value_item'>{listItem.comprehensiveParameters.plannedLineNumber}</div>
+                                                    <div className='indicator-value_item'>{listItem.comprehensiveParameters.plannedOperatingMileage} 公里</div>
+                                                </div>
                                             </div>
                                         )
                                     })
